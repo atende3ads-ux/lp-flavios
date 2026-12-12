@@ -11,7 +11,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const LOGO = { src: "logo-flavios-branca.webp", w: 600, h: 127 };
 const FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parkinsans:wght@400;500&display=swap";
-const CSS_VERSION = 5;
+const CSS_VERSION = 6;
 // Aviso de Privacidade publicado no site da Flávio's.
 const PRIVACIDADE = "https://www.flavios.com.br/aviso-de-privacidade";
 // Regulamento publicado em flavios.com.br/regulamentos (consultado em 12/12/2026).
@@ -23,6 +23,7 @@ const APP = { src: "cartao-app.webp", alt: "Celular com o aplicativo e o Cartão
 const PAGES = [
   {
     slug: "cartao",
+    waves: true,
     brand: "Cartão Flávio’s",
     title: "Cartão Flávio’s | Até 60 dias para pagar a primeira compra",
     desc: "Tenha um limite para comprar na Flávio’s sem comprometer o limite de outros cartões e acompanhe suas compras e fatura pelo aplicativo sempre que precisar.",
@@ -138,8 +139,8 @@ const PAGES = [
         avail: "Disponível para Android e iPhone",
         // Links das lojas publicados em cartaoflavios.com.br (consultado em 12/12/2026).
         stores: [
-          { label: "Baixar no Google Play", icon: "android", href: "https://play.google.com/store/apps/details?id=com.ercard.flavios.cliente" },
-          { label: "Baixar na App Store", icon: "apple", href: "https://apps.apple.com/br/app/cart%C3%A3o-fl%C3%A1vios/id1501396073" },
+          { label: "Baixar no Google Play", badge: { src: "badge-google-play.webp", w: 646, h: 192 }, href: "https://play.google.com/store/apps/details?id=com.ercard.flavios.cliente" },
+          { label: "Baixar na App Store", badge: { src: "badge-app-store.svg", w: 120, h: 40 }, href: "https://apps.apple.com/br/app/cart%C3%A3o-fl%C3%A1vios/id1501396073" },
         ],
         note: "O uso do cartão e a concessão de crédito estão sujeitos à análise e às condições vigentes.",
         photo: APP,

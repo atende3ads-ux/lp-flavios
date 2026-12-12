@@ -195,10 +195,9 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
 .app .head { margin-bottom: 26px; }
 .app-avail { font-weight: 600; margin-bottom: 14px; }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-.store { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 22px 10px 14px; border-radius: 10px; background: var(--ink); color: var(--white); font-weight: 500; text-decoration: none; transition: background-color 0.2s; }
-.store:hover { background: var(--deep); }
-.store-ico { display: grid; place-items: center; width: 34px; height: 34px; }
-.store-ico svg { width: 26px; height: 26px; }
+.store { display: block; border-radius: 9px; transition: transform 0.2s var(--ease), opacity 0.2s; }
+.store:hover { transform: translateY(-2px); opacity: 0.88; }
+.store img { display: block; width: auto; height: 54px; }
 .app-photo { display: grid; place-items: center; align-self: stretch; margin: calc(clamp(24px, 4vw, 56px) * -1); margin-left: 0; padding: 32px; background: linear-gradient(150deg, var(--deep), var(--brand)); }
 .app-photo img { width: auto; max-height: 420px; filter: drop-shadow(0 24px 30px rgba(2, 10, 40, 0.5)); }
 
@@ -258,7 +257,6 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
   .btn { width: 100%; }
   .cta-row .btn, .hero-cta { width: 100%; }
   .grid2 .card .btn { align-self: stretch; }
-  .stores { flex-direction: column; }
   .foot-grid { grid-template-columns: 1fr; }
 }
 
@@ -354,3 +352,13 @@ html[data-lp="natal"] .form input:hover { border-color: #d3b9a0; }
 html[data-lp="natal"] .foot-grid { grid-template-columns: 1.2fr 1.2fr 1fr; }
 @media (max-width: 1020px) { html[data-lp="natal"] .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { html[data-lp="natal"] .foot-grid { grid-template-columns: 1fr; } }
+
+/* Divisória em onda entre as seções */
+:root { --wave-w: clamp(140px, 30vw, 539px); --wave-h: clamp(34px, 5.2vw, 74px); }
+@media (min-width: 1021px) { :root { --wave-w: clamp(150px, calc(50vw - 420px), 539px); } }
+.has-wave { position: relative; border-radius: 0 !important; }
+.sec.has-wave { padding-bottom: calc(var(--sec) + var(--wave-h)); }
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; height: var(--wave-h); pointer-events: none; z-index: 1; }
+.wave svg { position: absolute; bottom: 0; right: 0; width: var(--wave-w); height: 100%; fill: var(--next); stroke: none; }
+.wave svg:first-child { right: auto; left: 0; transform: scaleX(-1); }
+.hero.has-wave .hero-grid { padding-bottom: calc(clamp(40px, 5vw, 72px) + var(--wave-h)); }

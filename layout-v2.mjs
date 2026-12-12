@@ -220,7 +220,7 @@ export function pageV2(p, { esc }) {
         <div class="app-text">${head(s, { center: false })}
           <p class="app-avail rv" style="--d:2">${esc(s.avail)}</p>
           <div class="stores rv" style="--d:2">
-            ${s.stores.map((st) => `<a class="store" href="${esc(st.href)}" target="_blank" rel="noopener">${ico(st.icon, "store-ico")}<span>${esc(st.label)}</span></a>`).join("\n            ")}
+            ${s.stores.map((st) => `<a class="store" href="${esc(st.href)}" target="_blank" rel="noopener" aria-label="${esc(st.label)}">${img({ ...st.badge, alt: st.label })}</a>`).join("\n            ")}
           </div>
           <p class="form-note rv" style="--d:3">${esc(s.note)}</p>
         </div>
@@ -231,8 +231,21 @@ export function pageV2(p, { esc }) {
   };
 
   // Fundo alternado claro / tonalizado.
+  // Divisória em onda: os cantos de baixo de cada seção já vêm na cor da seção seguinte.
+  const tone = (s, i) => (s.dark ? "deep" : i % 2 ? "tone" : "bg");
+  const wave = (next) => {
+    const shape = '<svg viewBox="0 0 539 74" preserveAspectRatio="none"><path d="M539 0H260.619C221.871 0 183.694 9.29933 149.312 27.1333L111.308 46.8667C76.9256 64.7007 38.7481 74 0 74H539V0Z"/></svg>';
+    return `<div class="wave" style="--next:var(--${next})" aria-hidden="true">${shape}${shape}</div>`;
+  };
   const sections = p.sections
-    .map((s, i) => S[s.type](s, `sec${i % 2 ? " sec-tone" : ""}`))
+    .map((s, i) => {
+      const html = S[s.type](s, `sec${i % 2 ? " sec-tone" : ""}`);
+      if (!p.waves) return html;
+      const nxt = p.sections[i + 1];
+      const next = nxt ? tone(nxt, i + 1) : "deep";
+      if (next === tone(s, i)) return html;
+      return html.replace('<section class="', '<section class="has-wave ').replace(/<\/section>\s*$/, `  ${wave(next)}\n  </section>`);
+    })
     .join("\n");
 
   // Transição de Natal: colina de neve com pinheiros, na cor da seção seguinte.
@@ -273,7 +286,7 @@ export function pageV2(p, { esc }) {
 </header>
 
 <main>
-  <section class="hero${h.cover ? " hero-cover" : ""}">
+  <section class="hero${h.cover ? " hero-cover" : ""}${p.waves ? " has-wave" : ""}">
     <div class="hero-photo" aria-hidden="true">${img({ ...h.photo, alt: "", eager: true })}</div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -291,6 +304,7 @@ export function pageV2(p, { esc }) {
       ${p.heroForm === false ? "" : form("form-hero")}
     </div>
     ${h.snow ? snow(h.snow) : ""}
+    ${p.waves ? wave("bg") : ""}
   </section>
 ${sections}
 </main>
