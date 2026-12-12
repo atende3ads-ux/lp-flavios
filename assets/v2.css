@@ -335,7 +335,13 @@ html[data-lp="natal"] {
   --btn-ink: #4a0711;
   --btn-hover: #ffd766;
 }
-html[data-lp="natal"] .hero { background: linear-gradient(120deg, #8a0f24 0%, #b3152f 100%); }
+/* Textura fina de papel, como no banner da campanha: só nos fundos, nunca sobre texto ou cards */
+html[data-lp="natal"] { --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 -.065'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html[data-lp="natal"] body, html[data-lp="natal"] .sec-tone { background-image: var(--grain-light); }
+html[data-lp="natal"] .top, html[data-lp="natal"] .foot { background-image: var(--grain-dark); }
+/* A colina de neve leva a mesma textura da seção seguinte, para não aparecer emenda */
+html[data-lp="natal"] .snow::after { content: ""; position: absolute; inset: 0; background: var(--grain-light); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 52C190 18 330 74 530 46 730 16 850 12 1020 42 1190 72 1300 30 1440 48V90H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 52C190 18 330 74 530 46 730 16 850 12 1020 42 1190 72 1300 30 1440 48V90H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+html[data-lp="natal"] .hero { background: var(--grain-dark), linear-gradient(120deg, #8a0f24 0%, #b3152f 100%); }
 html[data-lp="natal"] .hero-copy .lede { color: #ffe9e2; }
 html[data-lp="natal"] .hero-cta small { color: #f6cfc8; }
 html[data-lp="natal"] .kicker { color: var(--accent); }
