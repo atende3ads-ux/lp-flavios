@@ -276,6 +276,14 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
 .hero-cover .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
 .hero-cover .hero-cta small { max-width: 30em; font-style: italic; }
 
+/* Transição de Natal: colina de neve e pinheiros na cor da seção seguinte */
+.hero:has(.snow) { --snow-h: clamp(44px, 6.4vw, 92px); }
+.hero:has(.snow) .hero-grid { padding-bottom: calc(var(--snow-h) + clamp(64px, 8vw, 120px)); }
+.snow { position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: var(--snow-h); font-size: clamp(0.55px, 0.035vw + 0.45px, 1px); pointer-events: none; }
+.snow svg { position: absolute; fill: var(--bg); stroke: none; }
+.snow-hill { left: 0; bottom: 0; width: 100%; height: 100%; }
+.snow-tree { bottom: calc(var(--snow-h) * var(--y)); height: calc(var(--s) * 1em); width: auto; transform: translateX(-50%); }
+
 /* Prévia de ofertas */
 .products .card { padding: 14px 14px 22px; gap: 8px; }
 .product-img { aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--tone); margin-bottom: 8px; }
@@ -303,6 +311,7 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
   .hero-cover .hero-grid { min-height: 0; }
   .hero-cover .hero-photo-m { display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; }
   .hero-cover .hero-photo-m img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
+  .hero:has(.snow) .hero-grid { padding-bottom: calc(var(--snow-h) + 72px); }
 }
 @media (max-width: 640px) {
   .top .btn-sm { width: auto; font-size: 0.875rem; padding-left: 14px; }

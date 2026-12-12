@@ -235,6 +235,14 @@ export function pageV2(p, { esc }) {
     .map((s, i) => S[s.type](s, `sec${i % 2 ? " sec-tone" : ""}`))
     .join("\n");
 
+  // Transição de Natal: colina de neve com pinheiros, na cor da seção seguinte.
+  const snow = (trees) => {
+    const tree = '<path d="M30 0 44 28H38L50 54H42L58 86H34V100H26V86H2L18 54H10L22 28H16Z"/>';
+    return `<div class="snow" aria-hidden="true">
+      ${trees.map(([x, size, lift]) => `<svg class="snow-tree" viewBox="0 0 60 100" style="left:${x}%;--s:${size};--y:${lift}">${tree}</svg>`).join("\n      ")}
+      <svg class="snow-hill" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 52C190 18 330 74 530 46 730 16 850 12 1020 42 1190 72 1300 30 1440 48V90H0Z"/></svg>
+    </div>`;
+  };
   const h = p.hero;
   const f = p.footer;
   return `<!doctype html>
@@ -282,6 +290,7 @@ export function pageV2(p, { esc }) {
       <div class="hero-photo-m">${img({ ...h.photo, eager: true })}</div>
       ${p.heroForm === false ? "" : form("form-hero")}
     </div>
+    ${h.snow ? snow(h.snow) : ""}
   </section>
 ${sections}
 </main>
