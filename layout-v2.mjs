@@ -277,7 +277,7 @@ export function pageV2(p, { esc }) {
     <div class="hero-photo" aria-hidden="true">${img({ ...h.photo, alt: "", eager: true })}</div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        ${pill(h.label, h.icon)}
+        ${h.seal ? `<p class="hero-seal">${img({ ...h.seal, eager: true })}</p>` : pill(h.label, h.icon)}
         ${h.kicker ? `<p class="kicker">${esc(h.kicker)}</p>` : ""}
         <h1>${esc(h.h1)}</h1>
         <span class="rule" aria-hidden="true"></span>

@@ -33,4 +33,3 @@ Natal de Ouro:
 - Produtos da prévia de ofertas: nome, imagem e preços "de/por" de cada categoria (marcado em amarelo; as fotos atuais são provisórias, do material da Black Flávio's).
 - Link do catálogo de Natal e destino dos cadastros; hoje o formulário só mostra uma confirmação.
 - Lista de lojas participantes da promoção (o protótipo usa todas as lojas do site).
-- Selo oficial "Natal de Ouro" em arquivo próprio, para substituir o rótulo de texto no topo.

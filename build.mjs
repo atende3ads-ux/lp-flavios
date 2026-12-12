@@ -11,7 +11,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const LOGO = { src: "logo-flavios-branca.webp", w: 600, h: 127 };
 const FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parkinsans:wght@400;500&display=swap";
-const CSS_VERSION = 4;
+const CSS_VERSION = 5;
 // Aviso de Privacidade publicado no site da Flávio's.
 const PRIVACIDADE = "https://www.flavios.com.br/aviso-de-privacidade";
 // Regulamento publicado em flavios.com.br/regulamentos (consultado em 12/12/2026).
@@ -198,6 +198,8 @@ const PAGES = [
       snow: [[2.5, 118, 0.22], [8.5, 74, 0.32], [21, 62, 0.22], [26, 104, 0.25], [66, 66, 0.3], [70.5, 48, 0.25], [80, 58, 0.12], [85.5, 92, 0.2]],
       label: "Natal de Ouro Flávio’s",
       icon: "gift",
+      // Selo oficial da campanha, enviado pela 3ADS: entra no lugar do rótulo de texto (mesmo conteúdo).
+      seal: { src: "natal-selo.webp", alt: "Natal de Ouro Flávio’s", w: 1000, h: 334 },
       kicker: "5 GANHADORES • R$ 10 MIL EM BARRAS DE OURO PARA CADA UM",
       h1: "A cada R$ 350 em compras, ganhe 1 número da sorte e concorra a R$ 50 mil em barras de ouro",
       sub: "Faça suas compras de Natal na Flávio’s, cadastre seus comprovantes e participe. Pagando com o Cartão Flávio’s, você recebe números da sorte em dobro.",
