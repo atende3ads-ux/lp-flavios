@@ -157,7 +157,12 @@ export function pageV2(p, { esc }) {
     formsec: (s, cls) => `
   <section class="${cls} formsec${s.dark ? " formsec-dark" : ""}" id="${s.id}">
     <div class="wrap">
-      <div class="card final-card">
+      ${s.split ? `<div class="card final-card final-split">
+        <div class="final-photo ${s.photo.cls || ""} rv">${img(s.photo)}</div>
+        <div class="final-text">${head(s, { center: false })}
+          ${form("form-final", { title: false })}
+        </div>
+      </div>` : `<div class="card final-card">
         <div class="final-text">${head(s, { center: false })}
           ${s.photo ? `<div class="final-photo ${s.photo.cls || ""} rv" style="--d:2">${img(s.photo)}</div>` : ""}
           ${
@@ -167,7 +172,7 @@ export function pageV2(p, { esc }) {
           }
         </div>
         ${form("form-final", { title: false })}
-      </div>
+      </div>`}
     </div>
   </section>`,
 
