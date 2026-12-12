@@ -261,3 +261,78 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
   .stores { flex-direction: column; }
   .foot-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Componentes novos (Natal) ---------- */
+.btn-sm { min-height: 46px; padding: 6px 8px 6px 18px; gap: 12px; font-size: 0.9375rem; }
+.btn-sm i { width: 30px; height: 30px; }
+.form label em { font-style: normal; font-weight: 400; color: var(--muted); }
+.check a { color: inherit; text-underline-offset: 3px; }
+
+/* Hero com foto da campanha à direita, sem formulário */
+.hero-cover .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 620px; }
+.hero-cover .hero-copy { max-width: 540px; }
+.hero-cover h1 { font-size: clamp(1.875rem, 1.1rem + 2.1vw, 2.75rem); line-height: 1.12; }
+.hero-cover .hero-photo { left: auto; right: 0; top: 0; bottom: 0; width: min(52%, 920px); transform: none; filter: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.hero-cover .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
+.hero-cover .hero-cta small { max-width: 30em; font-style: italic; }
+
+/* Prévia de ofertas */
+.products .card { padding: 14px 14px 22px; gap: 8px; }
+.product-img { aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--tone); margin-bottom: 8px; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-cat { align-self: flex-start; padding: 4px 10px; border-radius: 6px; background: var(--ico-bg); color: var(--white) !important; font-size: 0.8125rem !important; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.product-price { display: flex; flex-direction: column; gap: 2px; }
+.product-price s { font-size: 0.9375rem; }
+.product-price strong { font-size: 1.375rem; font-weight: 600; color: var(--brand); line-height: 1.2; }
+
+/* Localizador de lojas */
+.finder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 38px; }
+.finder label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 6px; }
+.finder select { width: 100%; height: 52px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
+.finder select:disabled { opacity: 0.55; }
+.finder select:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+.finder .full { grid-column: 1 / -1; }
+.finder .btn { justify-self: center; }
+.finder-out { display: grid; gap: 4px; padding: 18px 20px; border-radius: 8px; background: var(--tone); }
+.finder-out[hidden] { display: none; }
+.finder-out strong { font-size: 1.125rem; font-weight: 600; }
+.finder-note { margin-top: 18px; text-align: center; font-style: italic; }
+
+@media (max-width: 1020px) {
+  .hero-cover .hero-photo { display: none; }
+  .hero-cover .hero-grid { min-height: 0; }
+  .hero-cover .hero-photo-m { display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; }
+  .hero-cover .hero-photo-m img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
+}
+@media (max-width: 640px) {
+  .top .btn-sm { width: auto; font-size: 0.875rem; padding-left: 14px; }
+  .finder { grid-template-columns: 1fr; }
+  .finder .btn { justify-self: stretch; }
+  .products.grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .products .card { padding: 10px 10px 16px; }
+  .product-price strong { font-size: 1.125rem; }
+}
+
+/* ---------- Tema: Natal de Ouro (vermelho e dourado da campanha) ---------- */
+html[data-lp="natal"] {
+  --brand: #b3152f;
+  --deep: #6f0a1c;
+  --accent: #ffc83d;
+  --bg: #fdf9f4;
+  --tone: #f8ecdd;
+  --line: #ead8c4;
+  --ink: #2a0d12;
+  --muted: #5f4a4a;
+  --btn-ink: #4a0711;
+  --btn-hover: #ffd766;
+}
+html[data-lp="natal"] .hero { background: linear-gradient(120deg, #8a0f24 0%, #b3152f 100%); }
+html[data-lp="natal"] .hero-copy .lede { color: #ffe9e2; }
+html[data-lp="natal"] .hero-cta small { color: #f6cfc8; }
+html[data-lp="natal"] .kicker { color: var(--accent); }
+html[data-lp="natal"] .foot-notice { color: #f3d6d0; }
+html[data-lp="natal"] .foot-credits { color: #d9a7a7; }
+html[data-lp="natal"] .form input:hover { border-color: #d3b9a0; }
+html[data-lp="natal"] .foot-grid { grid-template-columns: 1.2fr 1.2fr 1fr; }
+@media (max-width: 1020px) { html[data-lp="natal"] .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { html[data-lp="natal"] .foot-grid { grid-template-columns: 1fr; } }

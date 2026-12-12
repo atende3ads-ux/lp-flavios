@@ -3,6 +3,11 @@
 // O conteúdo de cada página fica em build.mjs; aqui ficam só os modelos das seções.
 
 const I = {
+  ticket: '<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/>',
+  gift: '<rect x="4" y="9" width="16" height="11" rx="1.500"/><path d="M3 9h18M12 9v11M12 9c-1.500-4-6-4-5-1 .5 1.500 3 1 5 1zM12 9c1.500-4 6-4 5-1-.5 1.500-3 1-5 1z"/>',
+  coins: '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.700 3.100 3 7 3s7-1.300 7-3V7M5 12v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"/>',
+  store: '<path d="M4 10v9h16v-9M3 10l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 19v-5h4v5"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
@@ -58,11 +63,11 @@ export function pageV2(p, { esc }) {
     const auto = { nome: "name", whatsapp: "tel", email: "email", cidade: "address-level2" };
     return `<div class="form card tab rv" id="${id}">
         ${title && f.title ? `<h2 class="form-title">${esc(f.title)}</h2>` : ""}
-        <form data-wa="${esc(f.wa)}" aria-label="${esc(f.aria)}" novalidate>
+        <form${f.wa ? ` data-wa="${esc(f.wa)}"` : ""} aria-label="${esc(f.aria)}" novalidate>
           ${f.fields
             .map(
-              ([name, label, type]) =>
-                `<div><label for="${id}-${name}">${esc(label)}</label><input id="${id}-${name}" name="${name}" type="${type}" autocomplete="${auto[name]}"${type === "tel" ? ' inputmode="tel"' : ""} required></div>`
+              ([name, label, type, optional]) =>
+                `<div${f.stack ? ' class="full"' : ""}><label for="${id}-${name}">${esc(label)}${optional ? " <em>(opcional)</em>" : ""}</label><input id="${id}-${name}" name="${name}" type="${type}" autocomplete="${auto[name]}"${type === "tel" ? ' inputmode="tel"' : ""}${optional ? "" : " required"}></div>`
             )
             .join("\n          ")}
           ${
@@ -78,11 +83,12 @@ export function pageV2(p, { esc }) {
           ${(f.checks || [])
             .map(
               (c) =>
-                `<label class="check full"><input type="checkbox" name="${c.name}"${c.required ? " required" : ""}><span>${esc(c.label)}${c.required ? "" : " <em>(opcional)</em>"}</span></label>${c.todo ? `<p class="full">${todo(c.todo)}</p>` : ""}`
+                `<label class="check full"><input type="checkbox" name="${c.name}"${c.required ? " required" : ""}><span>${c.link ? esc(c.label).replace(esc(c.link[0]), `<a href="${esc(c.link[1])}" target="_blank" rel="noopener">${esc(c.link[0])}</a>`) : esc(c.label)}${c.required ? "" : " <em>(opcional)</em>"}</span></label>${c.todo ? `<p class="full">${todo(c.todo)}</p>` : ""}`
             )
             .join("\n          ")}
           <button class="btn full" type="submit"><span>${esc(f.submit)}</span><i aria-hidden="true">${svg("arrow")}</i></button>
-          <p class="form-ok" role="status" hidden>Abrimos o WhatsApp em uma nova aba para você continuar o atendimento.</p>
+          <p class="form-ok" role="status" hidden>${esc(f.ok || "Abrimos o WhatsApp em uma nova aba para você continuar o atendimento.")}</p>
+          ${f.todo ? `<p class="full">${todo(f.todo)}</p>` : ""}
           ${f.note ? `<p class="form-note full">${esc(f.note)}</p>` : ""}
         </form>
       </div>`;
@@ -171,6 +177,38 @@ export function pageV2(p, { esc }) {
       <div class="faq">
         ${s.items.map(([q, a], i) => `<details class="card rv"${i < 2 ? " open" : ""}><summary><h3>${esc(q)}</h3><i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join("\n        ")}
       </div>
+      ${s.cta ? `<div class="cta-row rv">${btn(s.cta.label, { href: s.cta.href, external: true })}</div>` : ""}
+    </div>
+  </section>`,
+
+    // Prévia de ofertas: um produto por categoria.
+    products: (s, cls) => `
+  <section class="${cls}" id="${s.id}">
+    <div class="wrap">${head(s)}
+      <ul class="grid4 products">
+        ${s.items
+          .map(
+            (it, i) =>
+              `<li class="card product rv" style="--d:${i}"><div class="product-img">${img(it.photo)}</div><p class="product-cat">${esc(it.cat)}</p><h3>${esc(it.name)}</h3><p class="product-price"><s>De R$ ${esc(it.de)}</s><strong>Por R$ ${esc(it.por)}</strong></p>${todo(it.todo)}</li>`
+          )
+          .join("\n        ")}
+      </ul>
+      ${s.cta ? `<div class="cta-row rv">${btn(s.cta)}</div>` : ""}
+    </div>
+  </section>`,
+
+    // Localizador de lojas: estado, cidade e loja.
+    finder: (s, cls) => `
+  <section class="${cls}" id="${s.id}">
+    <div class="wrap wrap-narrow">${head(s)}
+      <div class="card tab finder rv" data-finder>
+        ${s.fields.map(([name, label, ph]) => `<div><label for="finder-${name}">${esc(label)}</label><select id="finder-${name}" name="${name}"${name === "uf" ? "" : " disabled"}><option value="">${esc(ph)}</option></select></div>`).join("\n        ")}
+        <button class="btn full" type="button"><span>${esc(s.cta)}</span><i aria-hidden="true">${svg("arrow")}</i></button>
+        <div class="finder-out full" role="status" hidden></div>
+      </div>
+      <p class="form-note finder-note rv">${esc(s.note)}</p>
+      ${s.todo ? `<p class="finder-note">${todo(s.todo)}</p>` : ""}
+      <script type="application/json" id="lojas-data">${JSON.stringify(s.stores).replace(/</g, "\\u003c")}</script>
     </div>
   </section>`,
 
@@ -220,12 +258,14 @@ export function pageV2(p, { esc }) {
     <nav class="top-nav" aria-label="Seções">
       ${p.nav.map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join("\n      ")}
     </nav>
-    <a class="top-tel" href="${esc(p.contact.href)}" target="_blank" rel="noopener">${ico("chat", "top-ico")}<span>${esc(p.contact.label)}</span></a>
+    ${p.contact
+      ? `<a class="top-tel" href="${esc(p.contact.href)}" target="_blank" rel="noopener">${ico("chat", "top-ico")}<span>${esc(p.contact.label)}</span></a>`
+      : btn(p.topCta, { cls: "btn-sm" })}
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero${h.cover ? " hero-cover" : ""}">
     <div class="hero-photo" aria-hidden="true">${img({ ...h.photo, alt: "", eager: true })}</div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -240,7 +280,7 @@ export function pageV2(p, { esc }) {
         </div>
       </div>
       <div class="hero-photo-m">${img({ ...h.photo, eager: true })}</div>
-      ${form("form-hero")}
+      ${p.heroForm === false ? "" : form("form-hero")}
     </div>
   </section>
 ${sections}
@@ -266,7 +306,7 @@ ${sections}
     <p class="foot-credits">${esc(f.credit)}</p>
   </div>
 </footer>
-<script src="../assets/main.js?v=1" defer></script>
+<script src="../assets/main.js?v=2" defer></script>
 </body>
 </html>
 `;
