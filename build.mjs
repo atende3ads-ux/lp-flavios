@@ -11,7 +11,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const LOGO = { src: "logo-flavios-branca.webp", w: 600, h: 127 };
 const FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parkinsans:wght@400;500&display=swap";
-const CSS_VERSION = 7;
+const CSS_VERSION = 8;
 // Aviso de Privacidade publicado no site da Flávio's.
 const PRIVACIDADE = "https://www.flavios.com.br/aviso-de-privacidade";
 // Regulamento publicado em flavios.com.br/regulamentos (consultado em 12/12/2026).
