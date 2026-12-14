@@ -181,7 +181,7 @@ const PAGES = [
     desc: "Faça suas compras de Natal na Flávio’s, cadastre seus comprovantes e participe. Pagando com o Cartão Flávio’s, você recebe números da sorte em dobro.",
     favicon: "favicon.svg",
     fonts: FONTS,
-    cssVersion: 11,
+    cssVersion: 12,
     logo: LOGO,
     // A copy não traz telefone nem WhatsApp: o topo leva ao formulário do catálogo.
     waNumber: "",
@@ -208,7 +208,7 @@ const PAGES = [
       cta: { label: "Acessar catálogo de Natal", href: "#form-final" },
       note: "Compras participantes de 24/11/2026 a 04/01/2027. Consulte o regulamento completo.",
       // Foto da campanha, recortada do banner publicado em flavios.com.br.
-      photo: { src: "natal-hero-papai-noel.webp", alt: "Papai Noel sorrindo e segurando um presente, com luzes de Natal ao fundo", w: 2000, h: 1032 },
+      photo: { src: "natal-hero-papai-noel-ouro.webp", alt: "Papai Noel segurando uma barra de ouro da Flávio’s, com luzes de Natal ao fundo", w: 2000, h: 1032 },
     },
     form: {
       aria: "Catálogo de Natal",
