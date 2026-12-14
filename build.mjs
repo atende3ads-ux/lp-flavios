@@ -181,7 +181,7 @@ const PAGES = [
     desc: "Faça suas compras de Natal na Flávio’s, cadastre seus comprovantes e participe. Pagando com o Cartão Flávio’s, você recebe números da sorte em dobro.",
     favicon: "favicon.svg",
     fonts: FONTS,
-    cssVersion: 9,
+    cssVersion: 10,
     logo: LOGO,
     // A copy não traz telefone nem WhatsApp: o topo leva ao formulário do catálogo.
     waNumber: "",
