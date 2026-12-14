@@ -271,7 +271,7 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
 .hero-cover .hero-copy { max-width: 540px; }
 .hero-cover h1 { font-size: clamp(1.875rem, 1.1rem + 2.1vw, 2.75rem); line-height: 1.12; }
 .hero-cover .hero-photo { left: auto; right: 0; top: 0; bottom: 0; width: min(52%, 920px); transform: none; filter: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
-.hero-cover .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
+.hero-cover .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 67% center; }
 .hero-cover .hero-cta small { max-width: 30em; font-style: italic; }
 
 /* Transição de Natal: colina de neve e pinheiros na cor da seção seguinte */
@@ -311,7 +311,7 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
   .hero-cover .hero-photo { display: none; }
   .hero-cover .hero-grid { min-height: 0; }
   .hero-cover .hero-photo-m { display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; }
-  .hero-cover .hero-photo-m img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
+  .hero-cover .hero-photo-m img { width: 100%; height: 100%; object-fit: cover; object-position: 67% center; }
   .hero:has(.snow) .hero-grid { padding-bottom: calc(var(--snow-h) + 72px); }
 }
 @media (max-width: 640px) {
