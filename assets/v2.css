@@ -271,7 +271,12 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: 
 .hero-cover .hero-copy { position: relative; z-index: 2; max-width: min(600px, 47vw); gap: 16px; }
 .hero-cover .hero-copy .lede { max-width: 34em; }
 .hero-cover h1 { font-size: clamp(1.875rem, 1.1rem + 2.1vw, 2.75rem); line-height: 1.12; }
-.hero-cover .hero-photo { left: auto; right: 0; top: 0; bottom: 0; width: min(65%, 1240px); transform: none; filter: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.hero-cover .hero-photo { left: auto; right: 0; top: 0; bottom: 0; width: min(65%, 1240px); transform: none; filter: none; }
+.hero-cover .hero-photo {
+  --photo-fade: linear-gradient(90deg, transparent, transparent 12%, rgba(0, 0, 0, 0.22) 28%, #000 55%);
+  -webkit-mask-image: var(--photo-fade);
+  mask-image: var(--photo-fade);
+}
 .hero-cover .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 88% 30%; }
 .hero-cover .hero-cta small { max-width: 30em; font-style: italic; }
 
