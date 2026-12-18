@@ -29,7 +29,8 @@ const PAGES = [
     desc: "Tenha um limite para comprar na Flávio’s sem comprometer o limite de outros cartões e acompanhe suas compras e fatura pelo aplicativo sempre que precisar.",
     favicon: "favicon.svg",
     fonts: FONTS,
-    cssVersion: CSS_VERSION,
+    cssVersion: 13,
+    heroForm: false,
     logo: LOGO,
     // WhatsApp do rodapé da copy: (62) 3212-8787.
     waNumber: "556232128787",
@@ -46,7 +47,7 @@ const PAGES = [
       h1: "Até 60 dias para pagar a sua primeira compra com o Cartão Flávio’s",
       sub: "Tenha um limite para comprar na Flávio’s sem comprometer o limite de outros cartões e acompanhe suas compras e fatura pelo aplicativo sempre que precisar.",
       note: "Sujeito à análise de crédito.",
-      cta: { label: "Quero meu Cartão Flávio’s", href: "#form-hero" },
+      cta: { label: "Quero meu Cartão Flávio’s", href: "#form-final" },
       photo: APP,
     },
     form: {

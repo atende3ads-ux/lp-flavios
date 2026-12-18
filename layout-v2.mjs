@@ -292,7 +292,7 @@ export function pageV2(p, { esc }) {
 
 <main>
   <section class="hero${h.cover ? " hero-cover" : ""}${p.waves ? " has-wave" : ""}">
-    <div class="hero-photo" aria-hidden="true">${img({ ...h.photo, alt: "", eager: true })}</div>
+${h.cover || p.heroForm !== false ? `    <div class="hero-photo" aria-hidden="true">${img({ ...h.photo, alt: "", eager: true })}</div>` : ""}
     <div class="wrap hero-grid">
       <div class="hero-copy">
         ${h.seal ? `<p class="hero-seal">${img({ ...h.seal, eager: true })}</p>` : pill(h.label, h.icon)}
@@ -306,7 +306,7 @@ export function pageV2(p, { esc }) {
         </div>
       </div>
       <div class="hero-photo-m">${img({ ...h.photo, eager: true })}</div>
-      ${p.heroForm === false ? "" : form("form-hero")}
+${p.heroForm === false ? (h.cover ? "      " : "") : "      " + form("form-hero")}
     </div>
     ${h.snow ? snow(h.snow) : ""}
     ${p.waves ? wave("bg") : ""}
