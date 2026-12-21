@@ -238,10 +238,6 @@ export function pageV2(p, { esc }) {
   // Fundo alternado claro / tonalizado.
   // Divisória em onda: os cantos de baixo de cada seção já vêm na cor da seção seguinte.
   const tone = (s, i) => (s.dark ? "deep" : i % 2 ? "tone" : "bg");
-  const wave = (next) => {
-    const shape = '<svg viewBox="0 0 539 74" preserveAspectRatio="none"><path d="M539 0H260.619C221.871 0 183.694 9.29933 149.312 27.1333L111.308 46.8667C76.9256 64.7007 38.7481 74 0 74H539V0Z"/></svg>';
-    return `<div class="wave" style="--next:var(--${next})" aria-hidden="true">${shape}${shape}</div>`;
-  };
   const sections = p.sections
     .map((s, i) => {
       const html = S[s.type](s, `sec${i % 2 ? " sec-tone" : ""}`);
@@ -339,3 +335,8 @@ ${sections}
 </html>
 `;
 }
+
+export const wave = (next) => {
+  const shape = '<svg viewBox="0 0 539 74" preserveAspectRatio="none"><path d="M539 0H260.619C221.871 0 183.694 9.29933 149.312 27.1333L111.308 46.8667C76.9256 64.7007 38.7481 74 0 74H539V0Z"/></svg>';
+  return `<div class="wave" style="--next:var(--${next})" aria-hidden="true">${shape}${shape}</div>`;
+};

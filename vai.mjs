@@ -1,3 +1,5 @@
+import { wave } from './layout-v2.mjs';
+
 const t = [
   "",
   "Hero",
@@ -108,27 +110,27 @@ export const vai = {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Vai e Vem + Flávio's</title>
 <link rel="icon" href="${img}favicon.svg"><link rel="stylesheet" href="${fonts}">
-<link rel="stylesheet" href="../assets/vai.css?v=1"></head><body>
+<link rel="stylesheet" href="../assets/vai.css?v=2"></head><body>
 <header><div class="box"><img src="${img}logo-flavios-branca.webp" width="156" alt="Flávio's"><nav>${[8,12,22,44].map(i=>`<a href="#s${i}">${t[i]}</a>`).join('')}</nav>${cta(6)}</div></header>
 <main>
-<section class="sun"><div class="box split">
-<div><img class="mark" src="${img}vai-e-vem.webp" alt="Vai e Vem + Flávio's">
+<section class="sun hero"><div class="box">
+<img class="mark" src="${img}vai-e-vem.webp" alt="Vai e Vem + Flávio's">
 <strong>${t[2]}</strong><h1>${t[3]}</h1><p>${t[4]}</p>${cta(6)}<p class="note">${t[7]}</p></div>
-${form('inicio')}</div></section>
+${wave('white')}</section>
 <section id="s8"><div class="box split"><div>${head(8)}<p>${t[10]}</p><p>${t[11]}</p></div>
-<img class="model" src="${img}modelo-cartao.webp" alt="Cliente com o aplicativo do Cartão Flávio's"></div></section>
+<img class="model" src="${img}modelo-cartao.webp" alt="Cliente com o aplicativo do Cartão Flávio's"></div>${wave('light')}</section>
 <section id="s12"><div class="box">${head(12)}
 <div class="steps">${t.slice(14,19).map((line,i)=>{const end=line.indexOf('.')+1;return `<article><b>0${i+1}</b><h3>${line.slice(0,end)}</h3>${line.slice(end)}</article>`}).join('')}</div>
-<p class="notice">${t[19]}</p>${cta(21)}</div></section>
+<p class="notice">${t[19]}</p>${cta(21)}</div>${wave('white')}</section>
 <section id="s22"><div class="box">${head(22)}
 <div class="grid">${t.slice(24,35).map((line,i)=>{const [name,value,channel]=line.split(' · ');return `<article>${icon(i)}<h3>${name}</h3>${value}<div class="channel">${channel}</div></article>`}).join('')}
 <article class="combo">${t[35]}</article></div>
-<div class="example"><h2>${t[37]}</h2><p>${t[38]}</p>${cta(40)}</div></div></section>
-<section class="blue"><div class="box">${head(41)}<p>${t[43]}</p></div></section>
+<div class="example"><h2>${t[37]}</h2><p>${t[38]}</p>${cta(40)}</div></div>${wave('deep')}</section>
+<section class="blue"><div class="box">${head(41)}<p>${t[43]}</p></div>${wave('light')}</section>
 <section id="s44"><div class="box"><h2>${t[44]}</h2>
-${Array.from({length:9},(_,i)=>`<details><summary>${t[45+i*2]}</summary><p>${t[46+i*2]}</p></details>`).join('')}</div></section>
-<section class="sun"><div class="box split"><img class="phone" src="${img}cartao-app.webp" alt="App Cartão Flávio's">${form('adesao')}</div></section>
-<section class="blue"><h2>${t[74]}</h2>${cta(76)}</section></main>
+${Array.from({length:9},(_,i)=>`<details><summary>${t[45+i*2]}</summary><p>${t[46+i*2]}</p></details>`).join('')}</div>${wave('gold')}</section>
+<section class="sun"><div class="box split"><img class="phone" src="${img}cartao-app.webp" alt="App Cartão Flávio's">${form('adesao')}</div>${wave('deep')}</section>
+<section class="blue"><h2>${t[74]}</h2>${cta(76)}${wave('deep')}</section></main>
 <footer><strong>${t[78]}</strong><p>${t[79]} <mark>Link a confirmar</mark></p>
 <p>FLAVIOS CALCADOS & ESPORTES LTDA | CNPJ: 02.138.006/0001-55 | Avenida 24 de outubro nº 1.383, Qd. 39, Lt. 01 | Bairro: Campinas | Goiânia / GO | CEP 74505-010</p>
 <p>sac@flavios.com.br | tel. (62) 3414-8550 e (64) 3051-6615 | Atendimento DE SEG. A SEX. DAS 09H ÀS 17:30H. EXCETO SÁBADOS, DOMINGOS E FERIADOS</p></footer>
