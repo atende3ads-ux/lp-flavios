@@ -103,12 +103,32 @@ const form = id => `<div class="panel" id="${id}">
 <a href="https://play.google.com/store/apps/details?id=com.ercard.flavios.cliente">Google Play</a> · <a href="https://apps.apple.com/br/app/cart%C3%A3o-fl%C3%A1vios/id1501396073">App Store</a></details>
 </div>`;
 
+const pageUrl = 'https://aprovacoes.3ads.com.br/lp-flavios/vai-e-vem/';
+const shareImage = pageUrl + 'compartilhamento.png';
+const shareTitle = "Vai e Vem + Flávio's";
+const shareAlt = `${shareTitle}. ${t[3]} Cliente mostrando o aplicativo do Cartão Flávio's.`;
+
 export const vai = {
  slug:'vai-e-vem', brand:"Vai e Vem + Flávio's", hero:{h1:t[3]},
  render: fonts => `<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Vai e Vem + Flávio's</title>
+<meta name="robots" content="noindex,nofollow"><title>${shareTitle}</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="${shareTitle}">
+<meta property="og:description" content="${t[4]}">
+<meta property="og:url" content="${pageUrl}">
+<meta property="og:image" content="${shareImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${shareAlt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${shareTitle}">
+<meta name="twitter:description" content="${t[4]}">
+<meta name="twitter:image" content="${shareImage}">
+<meta name="twitter:image:alt" content="${shareAlt}">
 <link rel="icon" href="${img}favicon.svg"><link rel="stylesheet" href="${fonts}">
 <link rel="stylesheet" href="../assets/vai.css?v=2"></head><body>
 <header><div class="box"><img src="${img}logo-flavios-branca.webp" width="156" alt="Flávio's"><nav>${[8,12,22,44].map(i=>`<a href="#s${i}">${t[i]}</a>`).join('')}</nav>${cta(6)}</div></header>
