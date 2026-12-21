@@ -310,6 +310,7 @@ const PAGES = [
   },
 ];
 
+import { vai } from "./vai.mjs";
 for (const p of PAGES) {
   mkdirSync(join(ROOT, p.slug), { recursive: true });
   writeFileSync(join(ROOT, p.slug, "index.html"), pageV2(p, { esc }));
@@ -317,6 +318,8 @@ for (const p of PAGES) {
 }
 
 // Página-índice com os links dos protótipos.
+mkdirSync(join(ROOT, vai.slug), { recursive: true });
+writeFileSync(join(ROOT, vai.slug, "index.html"), vai.render(FONTS));
 writeFileSync(
   join(ROOT, "index.html"),
   `<!doctype html>
@@ -346,7 +349,7 @@ writeFileSync(
     <img src="assets/img/logo-flavios-branca.webp" alt="Flávio’s" width="600" height="127">
     <h1>Protótipos das landing pages da Flávio’s</h1>
     <ul>
-      ${PAGES.map(
+      ${[...PAGES, vai].map(
         (p) => `<li class="card tab">
         <h3>${esc(p.brand)}</h3>
         <p class="lede">${esc(p.hero.h1)}</p>

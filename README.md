@@ -7,6 +7,7 @@ Protótipos para aprovação das landing pages da Flávio's, feitos a partir das
 - Índice: https://aprovacoes.3ads.com.br/lp-flavios/
 - Cartão Flávio's: https://aprovacoes.3ads.com.br/lp-flavios/cartao/
 - Natal de Ouro: https://aprovacoes.3ads.com.br/lp-flavios/natal/
+- Vai e Vem: https://aprovacoes.3ads.com.br/lp-flavios/vai-e-vem/
 
 As páginas têm `noindex, nofollow` e não aparecem em buscadores. A LP da Black Flávio's fica em outro repositório (`lp-black-flavios`), porque é publicada em produção.
 
@@ -33,3 +34,11 @@ Natal de Ouro:
 - Produtos da prévia de ofertas: nome, imagem e preços "de/por" de cada categoria (marcado em amarelo; as fotos atuais são provisórias, do material da Black Flávio's).
 - Link do catálogo de Natal e destino dos cadastros; hoje o formulário só mostra uma confirmação.
 - Lista de lojas participantes da promoção (o protótipo usa todas as lojas do site).
+
+## Vai e Vem + Flávio's
+
+https://aprovacoes.3ads.com.br/lp-flavios/vai-e-vem/
+
+O gerador usa vai.mjs e assets/vai.css. A marca, a textura e sete logos de parceiros vêm das artes da campanha. A foto e o celular são da LP do Cartão. Claro e Ingresso.com usam os ícones dos sites. O coração em Fome de Tudo é provisório.
+
+Validar o regulamento (404), o destino dos leads e a mensagem de WhatsApp. O protótipo mostra a confirmação prevista na copy e abre o WhatsApp do Cartão com o texto do botão, sem gravar ou encaminhar dados pessoais.
