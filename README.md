@@ -39,6 +39,6 @@ Natal de Ouro:
 
 https://aprovacoes.3ads.com.br/lp-flavios/vai-e-vem/
 
-O gerador usa vai.mjs e assets/vai.css. A marca, a textura e sete logos de parceiros vêm das artes da campanha. A foto e o celular são da LP do Cartão. Claro e Ingresso.com usam os ícones dos sites. O coração em Fome de Tudo é provisório.
+O gerador usa vai.mjs e assets/vai.css. A marca, a textura e sete logos de parceiros vêm das artes da campanha. A foto e o celular são da LP do Cartão. Ingresso.com usa o ícone do site. O bônus de Claro, TIM e Vivo usa um ícone de celular. O coração em Fome de Tudo é provisório.
 
 Validar o regulamento (404), o destino dos leads e a mensagem de WhatsApp. O protótipo mostra a confirmação prevista na copy e abre o WhatsApp do Cartão com o texto do botão, sem gravar ou encaminhar dados pessoais.

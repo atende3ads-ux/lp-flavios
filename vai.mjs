@@ -26,17 +26,17 @@ const t = [
   "Recompensas",
   "Olha o que você pode escolher todo mês",
   "Uber · R$ 13 de desconto numa viagem · uso no app Uber",
-  "Americanas · vale-compra de R$ 13 · uso no site ou app Americanas",
-  "Pague Menos · vale-compra de R$ 13 · uso no site Pague Menos",
-  "Ingresso.com · R$ 10 ou R$ 12 pro cinema · uso no site ou app Ingresso.com",
-  "99 Food · R$ 10 pra pedir comida · uso no app 99, opção Food",
-  "99 Táxi · R$ 10 em corrida · uso no app 99",
-  "AppGas · R$ 10 no gás · uso no app ou site AppGas",
-  "Bob's · casquinha, 2 casquinhas ou Sundae · lojas Bob's participantes",
-  "McDonald's · Vale Méqui de R$ 5 · balcão, drive-thru e McCafé participantes",
-  "Claro · bônus no celular · linha Claro",
+  "Americanas · vale-compra de R$ 13 · Uso exclusivo no site da Americanas. Não vale no app nem em loja física.",
+  "Pague Menos · vale-compra de R$ 13 · Uso no app ou site da Pague Menos.",
+  "Ingresso.com · R$ 10 ou R$ 12 pro cinema · Uso no site ou app Ingresso.com. Não vale na bilheteria física do cinema. Crédito de uso único, sem saldo remanescente ou troco.",
+  "99 Food · R$ 10 pra pedir comida · Uso no app 99, opção Food. Compra única, sem saldo remanescente ou troco.",
+  "99 Táxi · R$ 10 em corrida · Uso no app 99. Compra única, sem saldo remanescente ou troco.",
+  "AppGas · R$ 10 no gás · Uso no app ou site AppGas. Compra única, sem saldo remanescente ou troco.",
+  "Bob's · R$ 6 por 1 casquinha<br>R$ 11 por 2 casquinhas<br>R$ 12 por 1 sundae · Lojas Bob's participantes.",
+  "McDonald's · Vale Méqui de R$ 5 · Balcão, drive-thru e McCafé participantes. Não vale em totens de autoatendimento, app ou delivery.",
+  "Claro, TIM e Vivo · Bônus celular de R$ 13,00 · Bônus para celular conforme a regra vigente do parceiro.",
   "Fome de Tudo · doação solidária · ajuda quem precisa",
-  "Pode combinar! Por exemplo: um cinema de R$ 10 mais R$ 3 em doação. Ou dois Vale Méqui e o resto em doação.",
+  "Pode usar mais de um benefício, de acordo com seus créditos.",
   "",
   "Na prática, fica assim",
   "Você paga R$ 12,99 no mês. Pagou a fatura, chega o SMS. Você escolhe R$ 13 de desconto no Uber e vai pro trabalho, pro médico ou pra casa da sua mãe pagando menos. No mês seguinte, se quiser, troca por um cinema com a família.",
@@ -44,14 +44,14 @@ const t = [
   "Quero o Vai e Vem",
   "Sem fidelidade",
   "Não gostou? Sai quando quiser.",
-  "No Vai e Vem não tem multa nem fidelidade. Se quiser voltar pro pacote anterior, é só pedir pelo App, pelo SAC ou na loja antes do fechamento da sua fatura.",
+  "No Vai e Vem não tem multa nem fidelidade. Se quiser voltar pro pacote anterior, é só pedir pelo App ou pelo SAC antes do fechamento da sua fatura.",
   "Dúvidas frequentes",
-  "Quanto custa?",
-  "R$ 12,99 por mês, cobrado na fatura do Cartão Flávio's. E todo mês esse valor volta pra você em recompensas.",
+  "Qual o valor?",
+  "O Vai e Vem Flávio's é cobrado diretamente na fatura do Cartão Flávio's e o valor é de R$ 12,99.",
   "Preciso pagar a fatura inteira pra ganhar?",
-  "Não. Pagando o valor total ou o mínimo, você ganha a recompensa do mês. Pagamento abaixo do mínimo ou fatura com muitos meses de atraso não dá direito.",
+  "Não. Pagando o valor total ou o mínimo, você ganha a recompensa do mês. Pagamento abaixo do mínimo ou pagamentos de faturas com cartão cancelado, não estão elegíveis a recompensa.",
   "Como recebo minha recompensa?",
-  "Até 24 horas depois do pagamento, chega um SMS com o link. Você tem 5 dias pra escolher.",
+  "Em até 24hs após o pagamento da fatura que tenha Vai e Vem Flávio's, chegará um SMS com um link que mostrará todas as opções disponíveis. O prazo para escolher é de até 5 dias.",
   "E se eu perder o prazo do SMS?",
   "O link vence depois de 5 dias e a recompensa daquele mês se perde. Por isso, mantenha seu celular atualizado.",
   "Quanto tempo tenho pra usar?",
@@ -60,8 +60,8 @@ const t = [
   "Pode. Dá pra combinar até completar o saldo do mês.",
   "Ganho mais de uma vez no mês?",
   "Não. É uma recompensa por mês.",
-  "Posso sair quando quiser?",
-  "Pode. Peça pelo App, SAC ou loja antes do fechamento da fatura pra não ser cobrado no mês seguinte.",
+  "Posso desabilitar quando quiser?",
+  "Pode sim. Para desabilitar basta acessar nosso APP Cartão Flávio's ou entrando em contato com o nosso time atendimento SAC. O contato precisa ser feito antes do fechamento de sua fatura.",
   "Os parceiros podem mudar?",
   "Sim, os parceiros e as recompensas podem mudar conforme a disponibilidade.",
   "Formulário",
@@ -84,7 +84,7 @@ const t = [
 ];
 
 const img = '../assets/img/';
-const icons = ['0.webp','4.webp','3.webp','ingresso.com.png','5.webp','5.webp','6.webp','1.webp','2.webp','claro.com.br.png'];
+const icons = ['0.webp','4.webp','3.webp','ingresso.com.png','5.webp','5.webp','6.webp','1.webp','2.webp','celular.svg'];
 const icon = i => icons[i] ? `<img src="${img}vai/${icons[i]}" alt="" width="58" height="58">` : '<span class="heart" aria-hidden="true">♥</span>';
 const cta = i => `<a class="action" href="#adesao">${t[i]}</a>`;
 const head = i => `<span class="label">${t[i]}</span><h2>${t[i+1]}</h2>`;
@@ -143,7 +143,7 @@ ${wave('white')}</section>
 <div class="steps">${t.slice(14,19).map((line,i)=>{const end=line.indexOf('.')+1;return `<article><b>0${i+1}</b><h3>${line.slice(0,end)}</h3>${line.slice(end)}</article>`}).join('')}</div>
 <p class="notice">${t[19]}</p>${cta(21)}</div>${wave('white')}</section>
 <section id="s22"><div class="box">${head(22)}
-<div class="grid">${t.slice(24,35).map((line,i)=>{const [name,value,channel]=line.split(' · ');return `<article>${icon(i)}<h3>${name}</h3>${value}<div class="channel">${channel}</div></article>`}).join('')}
+<div class="grid">${t.slice(24,35).map((line,i)=>{const [name,value,channel]=line.split(' · ');return `<article>${icon(i)}<h3>${name}</h3><div>${value}</div><div class="channel">${channel}</div></article>`}).join('')}
 <article class="combo">${t[35]}</article></div>
 <div class="example"><h2>${t[37]}</h2><p>${t[38]}</p>${cta(40)}</div></div>${wave('deep')}</section>
 <section class="blue"><div class="box">${head(41)}<p>${t[43]}</p></div>${wave('light')}</section>
